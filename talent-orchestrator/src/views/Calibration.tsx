@@ -101,11 +101,6 @@ export function Calibration() {
         eyebrow="Step 5 · Hiring Manager Calibration"
         title="Calibration Workspace"
         description="A shared framework for recruiter and hiring manager: compare evidence, challenge requirements, record decisions with reasons, and see rankings recalculate live."
-        actions={
-          <Badge tone={state.actor === 'Hiring Manager' ? 'violet' : 'slate'}>
-            Acting as: {state.actor}
-          </Badge>
-        }
       />
 
       <div className="grid gap-4 xl:grid-cols-4">
