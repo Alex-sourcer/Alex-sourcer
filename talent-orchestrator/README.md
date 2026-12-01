@@ -4,6 +4,8 @@ A standalone proof of concept showing how a Talent Engineer can build systems th
 
 > **All data is synthetic.** Every candidate, company, salary figure and evidence source is fictional and created for demonstration. No real profiles, links, proprietary information or personal data are used.
 
+**Live demo:** https://claude.ai/artifact/7JoPygx8pmX94tpHzuFS3t (web build without the optional Claude extension; build it yourself with `npm run build:hosted`).
+
 ---
 
 ## Quick start

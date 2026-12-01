@@ -5,6 +5,9 @@ import { useStore } from '../store/store';
 import { useUI } from '../store/ui';
 import { Badge, Button, Callout, Card, CommitInput, CommitTextarea, cx, EditableList, Field, INPUT_CLS, PageHeader, SimulatedTag } from '../components/ui';
 
+// Shared web build (VITE_HOSTED=true) ships without the optional Claude SDK.
+const HOSTED = import.meta.env.VITE_HOSTED === 'true';
+
 export function RoleIntelligence() {
   const { state, actions } = useStore();
   const { setView, setShortlistTab, notify, highlight } = useUI();
@@ -28,6 +31,10 @@ export function RoleIntelligence() {
   };
 
   const runClaude = async () => {
+    if (HOSTED) {
+      setError('Real AI extraction is disabled in the shared web version. Run the app locally and add an API key in Settings to use it.');
+      return;
+    }
     if (!state.ai.apiKey) {
       setError('Add your Anthropic API key in Settings to use real AI extraction. The simulated extraction works without one.');
       return;
@@ -37,6 +44,7 @@ export function RoleIntelligence() {
     actions.setJobDescription(jd);
     try {
       // Lazy-load the SDK: it is only downloaded when the optional extension is used.
+      if (HOSTED) return;
       const { claudeExtraction } = await import('../engine/claude');
       const { patch, notes } = await claudeExtraction(jd, role, state.ai.apiKey, state.ai.model);
       actions.applyExtraction(patch, 'claude', notes);
@@ -86,7 +94,7 @@ export function RoleIntelligence() {
               {busy === 'sim' ? 'Extracting…' : 'Extract criteria (simulated AI)'}
             </Button>
             <Button onClick={runClaude} disabled={!!busy || !jd.trim()} title={state.ai.apiKey ? `Uses ${state.ai.model}` : 'Requires an API key in Settings'}>
-              {busy === 'claude' ? 'Calling Claude…' : 'Extract with Claude (optional)'}
+              {busy === 'claude' ? 'Calling Claude…' : HOSTED ? 'Extract with Claude (local only)' : 'Extract with Claude (optional)'}
             </Button>
           </div>
           {error && <p className="mt-2 text-xs text-rose-600">{error}</p>}

@@ -1,5 +1,6 @@
 import { CandidateDrawer } from './components/CandidateDrawer';
 import { Layout } from './components/Layout';
+import { Welcome } from './components/Welcome';
 import { DemoPanel } from './demo/DemoPanel';
 import { StoreProvider } from './store/store';
 import { UIProvider, useUI } from './store/ui';
@@ -43,6 +44,7 @@ export default function App() {
         </Layout>
         <CandidateDrawer />
         <DemoPanel />
+        <Welcome />
       </UIProvider>
     </StoreProvider>
   );

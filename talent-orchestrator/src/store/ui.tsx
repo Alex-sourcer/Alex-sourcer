@@ -18,6 +18,7 @@ function useUIValue() {
   const [demoStep, setDemoStep] = useState<number | null>(null);
   const [highlight, setHighlight] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [welcomeOpen, setWelcomeOpen] = useState(false);
 
   useEffect(() => {
     const onHash = () => setViewState(viewFromHash());
@@ -36,7 +37,7 @@ function useUIValue() {
     window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 3200);
   }, []);
 
-  return { view, setView, shortlistTab, setShortlistTab, openCandidate, setOpenCandidate, demoStep, setDemoStep, highlight, setHighlight, toast, notify };
+  return { view, setView, shortlistTab, setShortlistTab, openCandidate, setOpenCandidate, demoStep, setDemoStep, highlight, setHighlight, toast, notify, welcomeOpen, setWelcomeOpen };
 }
 
 type UI = ReturnType<typeof useUIValue>;

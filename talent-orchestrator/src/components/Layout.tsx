@@ -53,7 +53,7 @@ function Logo() {
 }
 
 export function Layout({ children }: { children: ReactNode }) {
-  const { view, setView, setDemoStep, demoStep, notify, toast } = useUI();
+  const { view, setView, setDemoStep, demoStep, notify, toast, setWelcomeOpen } = useUI();
   const { state, actions, assessments } = useStore();
   const [resetOpen, setResetOpen] = useState(false);
   const pending = Object.values(assessments).filter((a) => state.overlays[a.candidateId]?.review === 'pending' && (a.tier === 'tier1' || a.tier === 'excluded')).length;
@@ -91,16 +91,21 @@ export function Layout({ children }: { children: ReactNode }) {
           <Button variant="primary" className="w-full" onClick={() => setDemoStep(demoStep === null ? 0 : null)}>
             {demoStep === null ? '▶ Guided demo' : 'Exit guided demo'}
           </Button>
-          <Button variant="ghost" size="sm" className="w-full" onClick={() => setResetOpen(true)}>
-            Reset demo data
-          </Button>
+          <div className="flex gap-1">
+            <Button variant="ghost" size="sm" className="flex-1" onClick={() => setWelcomeOpen(true)}>
+              About this demo
+            </Button>
+            <Button variant="ghost" size="sm" className="flex-1" onClick={() => setResetOpen(true)}>
+              Reset data
+            </Button>
+          </div>
           <p className="px-1 text-[10px] leading-snug text-ink-400">All candidates, companies and market figures are synthetic and for demonstration only.</p>
         </div>
       </aside>
 
       {/* Main */}
       <div className="lg:pl-60">
-        <header className="sticky top-0 z-20 border-b border-ink-200 bg-white/85 backdrop-blur">
+        <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 border-b border-ink-200 bg-white/85 backdrop-blur">
           <div className="flex items-center gap-3 px-4 py-2.5 sm:px-6">
             <div className="lg:hidden">
               <Logo />
@@ -138,6 +143,9 @@ export function Layout({ children }: { children: ReactNode }) {
             </select>
             <Button size="sm" variant="primary" onClick={() => setDemoStep(demoStep === null ? 0 : null)}>
               {demoStep === null ? '▶ Demo' : 'Exit'}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setWelcomeOpen(true)} aria-label="About this demo">
+              ?
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setResetOpen(true)}>
               Reset

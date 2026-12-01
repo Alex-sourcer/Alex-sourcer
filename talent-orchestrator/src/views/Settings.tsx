@@ -24,6 +24,11 @@ export function Settings() {
       <PageHeader eyebrow="Settings" title="Settings" description="Optional AI integration and local data management." />
       <Card title="Optional: real AI extraction with Claude" subtitle="The core demo works fully without this.">
         <div className="space-y-3">
+          {import.meta.env.VITE_HOSTED === 'true' && (
+            <Callout tone="blue" title="Shared web version">
+              Real AI extraction is only available when running the app locally (see README). Everything else works here.
+            </Callout>
+          )}
           <Field label="Anthropic API key" hint="Stored only in this browser's localStorage. Requests go directly from your browser to the Anthropic API.">
             <input type="password" className={INPUT_CLS} value={key} onChange={(e) => setKey(e.target.value)} placeholder="sk-ant-…" autoComplete="off" />
           </Field>
